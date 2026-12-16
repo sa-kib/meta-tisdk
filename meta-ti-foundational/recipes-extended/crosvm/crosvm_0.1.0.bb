@@ -34,6 +34,8 @@ PV = "0.1.0+git"
 DEPENDS += "libcap clang-native xen-tools" 
 #REQUIRED_DISTRO_FEATURES = "kvm"
 
+#TODO: add RDEPENDS
+
 COMPATIBLE_HOST = "(aarch64|x86_64).*-linux.*"
 
 # minijail-sys's build.rs uses the bindgen crate (in-process libclang) to

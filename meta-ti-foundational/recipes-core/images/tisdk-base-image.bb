@@ -5,4 +5,4 @@ This image is derived from arago-base-image and includes additional packages for
 
 require recipes-core/images/arago-base-image.bb
 
-IMAGE_INSTALL:append = " resize-rootfs"
+IMAGE_INSTALL:append = " resize-rootfs xen xen-tools cvmdemo"

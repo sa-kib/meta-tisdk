@@ -1,0 +1,33 @@
+/dts-v1/;
+
+/ {
+
+        passthrough {
+                compatible = "simple-bus";
+                ranges;
+                #address-cells = <0x02>;
+                #size-cells = <0x02>;
+
+                virtio_mmio@a004000 {
+                        compatible = "virtio,mmio";
+                        reg = <0x00 0xa004000 0x00 0x200>;
+                        interrupts = <0x00 0x30 0x01>;
+                        dma-coherent;
+                };
+
+                virtio_mmio@a004200 {
+                        compatible = "virtio,mmio";
+                        reg = <0x00 0xa004200 0x00 0x200>;
+                        interrupts = <0x00 0x31 0x01>;
+                        dma-coherent;
+                };
+
+                virtio_mmio@a004400 {
+                        compatible = "virtio,mmio";
+                        reg = <0x00 0xa004400 0x00 0x200>;
+                        interrupts = <0x00 0x32 0x01>;
+                        dma-coherent;
+                };
+
+        };
+};
