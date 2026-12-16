@@ -12,6 +12,10 @@ SRC_URI:append:am62lxx = "\
     file://uEnv-am62l-sk.txt \
 "
 
+SRC_URI:append:am69-sk = "\
+    file://uEnv-am69-sk-xen.txt \
+"
+
 do_deploy:j722s:foundational() {
     install -d ${DEPLOYDIR}
     install -m 0644 ${S}/uEnv-sk.txt ${DEPLOYDIR}/uEnv.txt
@@ -29,6 +33,11 @@ do_deploy:am62pxx() {
 do_deploy:am62lxx() {
     install -d ${DEPLOYDIR}
     install -m 0644 ${S}/uEnv-am62l-sk.txt ${DEPLOYDIR}/uEnv.txt
+}
+
+do_deploy:am69-sk() {
+    install -d ${DEPLOYDIR}
+    install -m 0644 ${S}/uEnv-am69-sk-xen.txt ${DEPLOYDIR}/uEnv.txt
 }
 
 PR:append = "_tisdk_1"
