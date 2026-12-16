@@ -1,4 +1,4 @@
 PR:append = "_tisdk_0"
 
-IMAGE_INSTALL:append = " resize-rootfs"
+IMAGE_INSTALL:append = " resize-rootfs xen xen-tools cvmdemo"
 

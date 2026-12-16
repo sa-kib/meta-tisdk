@@ -1,0 +1,15 @@
+[Match]
+Name=br0
+
+[Network]
+DHCP=yes
+IPv6AcceptRA=yes
+
+[DHCPv4]
+UseDNS=yes
+UseNTP=yes
+UseHostname=yes
+RouteMetric=10
+
+[Link]
+RequiredForOnline=routable
