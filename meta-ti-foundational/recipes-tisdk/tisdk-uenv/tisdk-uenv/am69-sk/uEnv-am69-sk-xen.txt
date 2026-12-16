@@ -1,0 +1,24 @@
+# This uEnv.txt file can contain additional environment settings that you
+# want to set in U-Boot at boot time.  This can be simple variables such
+# as the serverip or custom variables.  The format of this file is:
+#    variable=value
+# NOTE: This file will be evaluated after the bootcmd is run and the
+#       bootcmd must be set to load this file if it exists (this is the
+#       default on all newer U-Boot images.  This also means that some
+#       variables such as bootdelay cannot be changed by this file since
+#       it is not evaluated until the bootcmd is run.
+xenaddr=0x89000000
+linux_addr=0x82000000
+ipaddr=192.168.1.182
+serverip=192.168.1.170
+get_kern_mmc=load mmc 1:2 ${linux_addr} /boot/Image
+get_kern_tftp=tftpboot ${linux_addr} sk/Image
+get_fdt_mmc=load mmc 1:2 ${fdtaddr} /boot/dtb/ti/k3-am69-sk-xen.dtb
+get_fdt_tftp=tftpboot ${fdtaddr} sk/k3-am69-sk-xen.dtb
+get_xen_mmc=load mmc 1:2 $xenaddr /boot/xen
+get_xen_tftp=tftpboot ${xenaddr} sk/xen
+run_xen=booti ${xenaddr} - ${fdtaddr}
+bootxen_mmc=run get_kern_mmc; run get_fdt_mmc; run get_xen_mmc; run run_xen
+bootxen_mix=run get_kern_mmc; run get_fdt_tftp; run get_xen_mmc; run run_xen
+bootxen_tftp=run get_kern_tftp; run get_fdt_tftp; run get_xen_tftp; run run_xen
+uenvcmd=run bootxen_mmc
